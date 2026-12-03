@@ -1,6 +1,5 @@
 const showVisualization = false;
 
-
 const carCanvas = document.getElementById("carCanvas");
 carCanvas.width = window.innerWidth - (showVisualization ? 300 : 50);
 const networkCanvas = document.getElementById("networkCanvas");
@@ -22,12 +21,6 @@ const viewport = new Viewport(carCanvas, {
   offset: world.offset,
 });
 
-if (worldInfo) {
-  console.log("world data loaded");
-} else {
-  console.log("no world data found, loading empty world");
-}
-
 const carCtx = carCanvas.getContext("2d");
 const networkCtx = networkCanvas.getContext("2d");
 
@@ -46,7 +39,9 @@ if (localStorage.getItem("bestBrain")) {
 const traffic = [];
 const roadBorders = world.roadBorders.map((s) => [s.p1, s.p2]);
 
-animate();
+if (worldInfo) {
+  animate();
+}
 
 function save() {
   localStorage.setItem("bestBrain", JSON.stringify(bestCar.brain));
@@ -75,7 +70,9 @@ function animate(time) {
   for (let i = 0; i < cars.length; i++) {
     cars[i].update(roadBorders, traffic);
   }
-  bestCar = cars.find((c) => c.fitness == Math.max(...cars.map((c) => c.fitness)));
+  bestCar = cars.find(
+    (c) => c.fitness == Math.max(...cars.map((c) => c.fitness)),
+  );
 
   world.cars = cars;
   world.bestCar = bestCar;
@@ -96,4 +93,9 @@ function animate(time) {
     Visualizer.drawNetwork(networkCtx, bestCar.brain);
   }
   requestAnimationFrame(animate);
+}
+
+if (!worldInfo) {
+  WarnPage.style.display = "block";
+  container.style.display = "none";
 }

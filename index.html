@@ -6,13 +6,21 @@
         <link rel="stylesheet" href="style.css" />
     </head>
     <body>
-        <canvas id="carCanvas"></canvas>
-        <div id="verticalButtons">
-            <button onclick="save()">💾</button>
-            <button onclick="discard()">🗑️</button>
+        <div id="container">
+            <canvas id="carCanvas"></canvas>
+            <div id="verticalButtons">
+                <button onclick="save()">💾</button>
+                <button onclick="discard()">🗑️</button>
+            </div>
+            <canvas id="networkCanvas"></canvas>
         </div>
-        <canvas id="networkCanvas"></canvas>
-
+        <div id="WarnPage" style="display: none;">
+            <h1>Error - No Local World</h1>
+            <p>
+                Use <a href="/world/index.html">worldEditor</a> to build your
+                first world and save then come back
+            </p>
+        </div>
         <footer>
             <!--references from Radu you can see his videos at https://www.youtube.com/@Radu -->
         </footer>

@@ -29,3 +29,9 @@ button:hover{
 #carCanvas{
     background:lightgray;
 }
+
+#container {
+    display: flex;
+    justify-content:center;
+    align-items:center;
+}
