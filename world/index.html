@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>World Editor</title>
+        <link rel="stylesheet" href="style.css" />
+    </head>
+    <body>
+        <h1>World Editor</h1>
+        <canvas id="canvas"></canvas>
+        <br />
+        <div class="controls">
+            <button id="saveBtn" onclick="save()">Save 💾</button>
+            <label for="fileInput" class="input-data">
+                Load 📁
+                <input
+                    type="file"
+                    id="fileInput"
+                    onchange="load(event)"
+                    accept=".world, .json"
+                />
+            </label>
+            <button popovertarget="osmPanel" class="input-data">
+                open street maps 🌍
+            </button>
+            <div>
+                Current mode:
+                <button id="graphBtn" onclick="setMode('graph')">
+                    Graph 🌐
+                </button>
+                <button id="stopBtn" onclick="setMode('stop')">Stop 🛑</button>
+                <button id="crossBtn" onclick="setMode('cross')">
+                    Cross 🚶
+                </button>
+                <button id="parkBtn" onclick="setMode('park')">Park 🅿️</button>
+                <button id="lightBtn" onclick="setMode('light')">
+                    Light 🚦
+                </button>
+                <button id="spawnBtn" onclick="setMode('spawn')">
+                    Spawn 🚙
+                </button>
+                <button id="targetBtn" onclick="setMode('target')">
+                    Target 🎯
+                </button>
+            </div>
+        </div>
+        <br />
+        <div>
+            <div>
+                Auto Generate:
+                <label>On <input type="radio" name="auto-genarate" id="autoGenarateOn"></label>
+                <label>Off <input type="radio" name="auto-genarate" id="autoGenarateOff" checked></label>
+            </div>
+            <br/>
+            <button id="disposeBtn" onclick="dispose()">Dispose 🧹</button>
+            <button id="deleteBtn" onclick="deleteLocalStorage()">
+                Delete local storage 🗑️
+            </button>
+        </div>
+
+        <div id="osmPanel" popover="auto"">
+            <textarea
+                id="osmDataContainer"
+                rows="10"
+                cols="50"
+                placeholder="paste OSM data here"
+            ></textarea>
+            <div>
+                <button onclick="parseOsmMData()">Parse</button>
+                <button popovertargetaction="hide" popovertarget="osmPanel">Close</button>
+            </div>
+            <span id="osmInfoSpan"></span>
+        </div>
+
+        <div id="Adv-Controls" popover="auto">
+            <form>
+                <!--TODO: all world properties to be editable here-->
+            </form>
+        </div>
+        
+        <!-- scripts -->
+        <script src="js/world.js"></script>
+        <script src="js/viewport.js"></script>
+        <script src="js/markings/mark.js"></script>
+        <script src="js/markings/park.js"></script>
+        <script src="js/markings/light.js"></script>
+        <script src="js/markings/target.js"></script>
+        <script src="js/markings/spawn.js"></script>
+        <script src="js/markings/stop.js"></script>
+        <script src="js/markings/cross.js"></script>
+        <script src="js/editors/markEditor.js"></script>
+        <script src="js/editors/parkEditor.js"></script>
+        <script src="js/editors/lightEditor.js"></script>
+        <script src="js/editors/targetEditor.js"></script>
+        <script src="js/editors/graphEditor.js"></script>
+        <script src="js/editors/stopEditor.js"></script>
+        <script src="js/editors/spawnEditor.js"></script>
+        <script src="js/editors/crossEditor.js"></script>
+        <script src="js/items/tree.js"></script>
+        <script src="js/items/building.js"></script>
+        <script src="js/math/utils.js"></script>
+        <script src="js/math/osm.js"></script>
+        <script src="js/math/graph.js"></script>
+        <script src="js/primitives/point.js"></script>
+        <script src="js/primitives/segment.js"></script>
+        <script src="js/primitives/polygon.js"></script>
+        <script src="js/primitives/envelope.js"></script>
+        <script src="js/extra/controls.js"></script>
+        <script src="main.js"></script>
+    </body>
+</html>

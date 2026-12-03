@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <title>Self-driving car - part 2</title>
+        <link rel="stylesheet" href="style.css" />
+    </head>
+    <body>
+        <canvas id="carCanvas"></canvas>
+        <div id="verticalButtons">
+            <button onclick="save()">💾</button>
+            <button onclick="discard()">🗑️</button>
+        </div>
+        <canvas id="networkCanvas"></canvas>
+
+        <footer>
+            <!--references from Radu you can see his videos at https://www.youtube.com/@Radu -->
+        </footer>
+
+        <!--world-->
+        <script src="world/js/world.js"></script>
+        <script src="world/js/viewport.js"></script>
+        <script src="world/js/markings/mark.js"></script>
+        <script src="world/js/markings/park.js"></script>
+        <script src="world/js/markings/light.js"></script>
+        <script src="world/js/markings/target.js"></script>
+        <script src="world/js/markings/spawn.js"></script>
+        <script src="world/js/markings/stop.js"></script>
+        <script src="world/js/markings/cross.js"></script>
+        <script src="world/js/editors/markEditor.js"></script>
+        <script src="world/js/editors/parkEditor.js"></script>
+        <script src="world/js/editors/lightEditor.js"></script>
+        <script src="world/js/editors/targetEditor.js"></script>
+        <script src="world/js/editors/graphEditor.js"></script>
+        <script src="world/js/editors/stopEditor.js"></script>
+        <script src="world/js/editors/spawnEditor.js"></script>
+        <script src="world/js/editors/crossEditor.js"></script>
+        <script src="world/js/items/tree.js"></script>
+        <script src="world/js/items/building.js"></script>
+        <script src="world/js/math/utils.js"></script>
+        <script src="world/js/math/graph.js"></script>
+        <script src="world/js/primitives/point.js"></script>
+        <script src="world/js/primitives/segment.js"></script>
+        <script src="world/js/primitives/polygon.js"></script>
+        <script src="world/js/primitives/envelope.js"></script>
+        <script src="world/js/extra/controls.js"></script>
+        <!--local-->
+        <!--below code is from his github repo i was lazy to redo it-->
+        <script src="visualizer.js"></script>
+        <script src="network.js"></script>
+        <script src="sensor.js"></script>
+        <script src="utils.js"></script>
+        <script src="controls.js"></script>
+        <script src="car.js"></script>
+        <script src="main.js"></script>
+    </body>
+</html>
