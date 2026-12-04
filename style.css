@@ -1,37 +1,57 @@
-body{
-    margin:0;
-    background:darkgray;
-    overflow:hidden;
-    display:flex;
-    justify-content:center;
-    align-items:center;
+body {
+    margin: 0;
+    background: darkgray;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
 }
 
-#verticalButtons{
-    display:flex;
-    flex-direction:column;
+#verticalButtons {
+    display: flex;
+    flex-direction: column;
 }
 
-button{
+button {
     border: none;
     border-radius: 5px;
     padding: 5px 5px 7px 5px;
     margin: 2px;
-    cursor:pointer;
+    cursor: pointer;
 }
-button:hover{
-    background:blue;
+button:hover {
+    background: blue;
 }
 
-#networkCanvas{
-    background:black;
+#networkCanvas {
+    background: black;
 }
-#carCanvas{
-    background:lightgray;
+#carCanvas {
+    background: lightgray;
 }
 
 #container {
     display: flex;
-    justify-content:center;
-    align-items:center;
+    justify-content: center;
+    align-items: center;
+}
+
+.flex {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+#miniMapCanvas {
+    position: fixed;
+    top: 10px;
+    left: 10px;
+    z-index: 100;
+    background: rgba(0, 0, 0, 0.9);
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 32px;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.5);
 }

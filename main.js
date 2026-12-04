@@ -1,15 +1,17 @@
-const showVisualization = false;
+const showVisualization = true;
 
 const carCanvas = document.getElementById("carCanvas");
 carCanvas.width = window.innerWidth - (showVisualization ? 300 : 50);
 const networkCanvas = document.getElementById("networkCanvas");
-if (!showVisualization) {
-  networkCanvas.width = 0;
-} else {
-  networkCanvas.width = 300;
-}
+networkCanvas.width = 300;
+networkCanvas.style.display = showVisualization ? "block" : "none";
+const miniMapCanvas = document.getElementById("miniMapCanvas");
+
 carCanvas.height = window.innerHeight;
-networkCanvas.height = window.innerHeight;
+networkCanvas.height = window.innerHeight - 300;
+
+const carCtx = carCanvas.getContext("2d");
+const networkCtx = networkCanvas.getContext("2d");
 
 const savedWorld = localStorage.getItem("world");
 const worldInfo = savedWorld ? JSON.parse(savedWorld) : null;
@@ -21,8 +23,7 @@ const viewport = new Viewport(carCanvas, {
   offset: world.offset,
 });
 
-const carCtx = carCanvas.getContext("2d");
-const networkCtx = networkCanvas.getContext("2d");
+const miniMap = new Minimap(miniMapCanvas, world, miniMapCanvas.width);
 
 const N = 100;
 const cars = generateCars(N);
@@ -82,6 +83,7 @@ function animate(time) {
   viewport.reset();
   const viewPoint = scale(viewport.getOffset(), -1);
   world.draw(carCtx, viewPoint, false);
+  miniMap.update(viewPoint);
 
   for (let i = 0; i < traffic.length; i++) {
     traffic[i].draw(carCtx);

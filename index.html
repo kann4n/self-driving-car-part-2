@@ -12,9 +12,12 @@
                 <button onclick="save()">💾</button>
                 <button onclick="discard()">🗑️</button>
             </div>
-            <canvas id="networkCanvas"></canvas>
+            <div class="flex">
+                <canvas id="miniMapCanvas" width="200" height="200"></canvas>
+                <canvas id="networkCanvas"></canvas>
+            </div>
         </div>
-        <div id="WarnPage" style="display: none;">
+        <div id="WarnPage" style="display: none">
             <h1>Error - No Local World</h1>
             <p>
                 Use <a href="./world/index.html">worldEditor</a> to build your
@@ -55,6 +58,7 @@
         <!--local-->
         <!--below code is from his github repo i was lazy to redo it-->
         <script src="visualizer.js"></script>
+        <script src="minimap.js"></script>
         <script src="network.js"></script>
         <script src="sensor.js"></script>
         <script src="utils.js"></script>
